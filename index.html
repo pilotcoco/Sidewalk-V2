@@ -60,7 +60,7 @@ progress:indeterminate::-webkit-progress-bar{background:transparent}
 <script>
 (()=>{
 'use strict';
-const meta={"rounds":1000000,"salt":"dHqndGDhacmVlSINz/rUL6p7J5uSyhyL","wrapIV":"MzIh6GeBERwWer6b","wrapped":"CYl3VVG9yMrn/pbr3PMVgMfUsWRSAaixgQ8rPlaFwCy48opXBHgQfPthZ/LnzEk7","iv":"I/73Oc/NZymU6ff0","bundle":"1dd977dfd16a38027e7fdc27f1a2.bin","size":423757};
+const meta={"rounds":1000000,"salt":"dHqndGDhacmVlSINz/rUL6p7J5uSyhyL","wrapIV":"MzIh6GeBERwWer6b","wrapped":"CYl3VVG9yMrn/pbr3PMVgMfUsWRSAaixgQ8rPlaFwCy48opXBHgQfPthZ/LnzEk7","iv":"WCZHjaxpTQ+BsdJJ","bundle":"1bb62c8764662bf4b28f575f1e41.bin","size":696885};
 const byId=id=>document.getElementById(id);
 const input=byId('access'),eye=byId('eye'),enter=byId('enter'),message=byId('message');
 const loading=byId('loading'),phase=byId('phase'),transfer=byId('transfer'),amount=byId('amount'),meter=byId('meter');
@@ -198,7 +198,8 @@ async function mountPreview(model,key){
     const v=el.getAttribute(a);if(!v||record[a]===v)continue;
     const prop=a.slice(8),name=v.replace(/^assets\//,'');
     const small=name.replace(/\.jpg$/,'-sm.jpg');
-    if(!el.hasAttribute(prop)&&urls.has(small))el.setAttribute(prop,urls.get(small));
+    const preview=urls.get(small)||urls.get('preview:'+name.replace(/-sm\.jpg$/,'.jpg'));
+    if(preview&&!el.hasAttribute(prop))el.setAttribute(prop,preview);
     if(!visible&&!urls.has(name)&&el.tagName==='IMG'){
       observer.observe(el);continue;
     }
