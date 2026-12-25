@@ -127,7 +127,7 @@ async function mountPreview(model,key){
  const wait=t=>new Promise(r=>setTimeout(r,t));
  async function get(url,size){
   for(let attempt=0;attempt<3;attempt++){
-   const ctrl=new AbortController();let timer;const alive=()=>{clearTimeout(timer);timer=setTimeout(()=>ctrl.abort(),22000)};
+   const ctrl=new AbortController();let timer;const alive=()=>{clearTimeout(timer);timer=setTimeout(()=>ctrl.abort(),75000)};
    try{
     alive();
     const res=await fetch(url,{signal:ctrl.signal,credentials:'omit',referrerPolicy:'no-referrer',cache:attempt?'reload':'force-cache'});
@@ -145,15 +145,48 @@ async function mountPreview(model,key){
   const urls=new Map(),pending=new Map(),failed=new Set(),mapped=new WeakMap();
   function save(f,bytes,type){const url=URL.createObjectURL(new Blob([bytes],{type}));urls.set(f,url);return url}
   for(const [name,[type,s]] of Object.entries(model.inline))save(name,Uint8Array.from(atob(s),c=>c.charCodeAt(0)),type);
-  function file(name){
-   if(urls.has(name))return Promise.resolve(urls.get(name));
-   if(!pending.has(name)){
+  // A fast tab change can leave many off-screen images in the browser queue.
+  // Start the timeout only when a transfer gets a slot. Recheck visibility then.
+  const queue=[];
+  let active=0;
+  function priority(el){
+   if(!el.isConnected)return -1;
+   if(el.tagName!=='IMG')return el.tagName==='AUDIO'?0:2;
+   if(el.closest('[hidden]'))return 0;
+   const r=el.getBoundingClientRect();
+   if(!r.width||!r.height||r.right<=0||r.left>=innerWidth||r.bottom<=0||r.top>=innerHeight)return 1;
+   return r.width>=120?4:3;
+  }
+  function pump(){
+   while(active<4&&queue.length){
+    let best=-2,index=0;
+    for(let i=0;i<queue.length;i++){
+     const rank=Math.max(...queue[i].targets.map(priority));
+     if(rank>best){best=rank;index=i}
+    }
+    const [job]=queue.splice(index,1);
+    const {name,resolve,reject}=job;
+    if(best<0){pending.delete(name);resolve(null);continue}
     const [type,url,len]=model.manifest[name];
-    pending.set(name,get(url,len).then(raw=>save(name,raw,type)).finally(()=>pending.delete(name)));
-   }return pending.get(name)
+    active++;
+    get(url,len).then(raw=>save(name,raw,type)).then(resolve,reject).finally(()=>{
+     active--;pending.delete(name);pump();
+    });
+   }
+  }
+  function file(name,el){
+   if(!pending.has(name)){
+    const job={name,targets:[]};
+    job.promise=new Promise((resolve,reject)=>Object.assign(job,{resolve,reject}));
+    pending.set(name,job);queue.push(job);
+    queueMicrotask(pump);
+   }
+   const job=pending.get(name);
+   job.targets.push(el);
+   return job.promise;
   }
   const attrs=['data-sw-src','data-sw-srcset','data-sw-poster'],selector=attrs.map(a=>'['+a+']').join(',');
-  const observer=new IntersectionObserver(records=>{for(const r of records)if(r.isIntersecting){observer.unobserve(r.target);bind(r.target,true)}},{rootMargin:'450px 320px'});
+  const observer=new IntersectionObserver(records=>{for(const r of records)if(r.isIntersecting){observer.unobserve(r.target);bind(r.target,true)}},{rootMargin:'240px 120px'});
   const retry=document.createElement('button');
   retry.textContent='Some media could not load. Tap to retry';
   retry.style.cssText='position:fixed;z-index:1000000;bottom:calc(26px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:max-content;max-width:90vw;border:0;border-radius:22px;padding:12px 18px;background:#242423;color:white;font:14px system-ui;cursor:pointer';
@@ -171,7 +204,7 @@ async function mountPreview(model,key){
     }
     record[a]=v;
     function apply(url){
-     if(el.getAttribute(a)!==v)return;
+     if(!url||el.getAttribute(a)!==v)return;
      el.setAttribute(prop,url);
      if(el.tagName==='SOURCE'&&el.parentElement?.tagName==='VIDEO'){
       const movie=el.parentElement;movie.load();
@@ -180,7 +213,7 @@ async function mountPreview(model,key){
     }
     if(urls.has(name)){apply(urls.get(name));continue}
     if(!model.manifest[name]){if(/^(blob:|data:)/.test(v))apply(v);continue}
-    file(name).then(apply).catch(()=>{if(el.isConnected){failed.add(el);document.body.append(retry)}});
+    file(name,el).then(apply).catch(()=>{if(el.isConnected){failed.add(el);document.body.append(retry)}});
    }
   }
   function scan(node){if(node.nodeType!==1)return;if(node.matches(selector))bind(node);node.querySelectorAll(selector).forEach(el=>bind(el))}
