@@ -60,7 +60,7 @@ progress:indeterminate::-webkit-progress-bar{background:transparent}
 <script>
 (()=>{
 'use strict';
-const meta={"rounds":1000000,"salt":"nn+qa35gcZF+kjvC13PFtskLQ3kt03am","wrapIV":"2ZjHRz9blNdMazlt","wrapped":"WePCGNQg3O+X768XvyfZpm7x+kVwqCt9gc8AnSs13Y5/gYrDIEonAv3iCLbvIEz/","iv":"GILA5WVqz6eVO26F","bundle":"preview-cbc7b83984198e4c.bin","size":71707047};
+const meta={"rounds":1000000,"salt":"dHqndGDhacmVlSINz/rUL6p7J5uSyhyL","wrapIV":"MzIh6GeBERwWer6b","wrapped":"CYl3VVG9yMrn/pbr3PMVgMfUsWRSAaixgQ8rPlaFwCy48opXBHgQfPthZ/LnzEk7","iv":"I/73Oc/NZymU6ff0","bundle":"1dd977dfd16a38027e7fdc27f1a2.bin","size":423757};
 const byId=id=>document.getElementById(id);
 const input=byId('access'),eye=byId('eye'),enter=byId('enter'),message=byId('message');
 const loading=byId('loading'),phase=byId('phase'),transfer=byId('transfer'),amount=byId('amount'),meter=byId('meter');
@@ -110,7 +110,7 @@ byId('gate').onsubmit=async event=>{
   showPhase('正在准备页面',true);
   const stream=new Blob([content]).stream().pipeThrough(new DecompressionStream('gzip'));
   const html=await new Response(stream).text();
-  document.open();document.write(html);document.close();
+  await mountPreview(JSON.parse(html),key);
  }catch(error){
   loading.hidden=true;
   input.disabled=enter.disabled=eye.disabled=false;
@@ -122,6 +122,82 @@ byId('gate').onsubmit=async event=>{
 };
 // Only keep the authenticated ciphertext. The password and key never go to storage.
 let reloadBundle=false;
+// Mounted only after the browser authenticates and decrypts the entry.
+async function mountPreview(model,key){
+ const wait=t=>new Promise(r=>setTimeout(r,t));
+ async function get(url,size){
+  for(let attempt=0;attempt<3;attempt++){
+   const ctrl=new AbortController();let timer;const alive=()=>{clearTimeout(timer);timer=setTimeout(()=>ctrl.abort(),22000)};
+   try{
+    alive();
+    const res=await fetch(url,{signal:ctrl.signal,credentials:'omit',referrerPolicy:'no-referrer',cache:attempt?'reload':'force-cache'});
+    if(!res.ok)throw Error('Network');
+    const bytes=new Uint8Array(size);
+    if(res.body){const reader=res.body.getReader();let pos=0;for(;;){
+     const {value,done}=await reader.read();if(done)break;alive();bytes.set(value,pos);pos+=value.length;
+    }if(pos!==size)throw Error('Transfer');}
+    else bytes.set(new Uint8Array(await res.arrayBuffer()));
+    return await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.subarray(0,12)},key,bytes.subarray(12));
+   }catch(e){if(e.name==='OperationError'||attempt===2)throw e;await wait(380*(attempt+1))}
+   finally{clearTimeout(timer)}
+  }
+ }
+  const urls=new Map(),pending=new Map(),failed=new Set(),mapped=new WeakMap();
+  function save(f,bytes,type){const url=URL.createObjectURL(new Blob([bytes],{type}));urls.set(f,url);return url}
+  for(const [name,[type,s]] of Object.entries(model.inline))save(name,Uint8Array.from(atob(s),c=>c.charCodeAt(0)),type);
+  function file(name){
+   if(urls.has(name))return Promise.resolve(urls.get(name));
+   if(!pending.has(name)){
+    const [type,url,len]=model.manifest[name];
+    pending.set(name,get(url,len).then(raw=>save(name,raw,type)).finally(()=>pending.delete(name)));
+   }return pending.get(name)
+  }
+  const attrs=['data-sw-src','data-sw-srcset','data-sw-poster'],selector=attrs.map(a=>'['+a+']').join(',');
+  const observer=new IntersectionObserver(records=>{for(const r of records)if(r.isIntersecting){observer.unobserve(r.target);bind(r.target,true)}},{rootMargin:'450px 320px'});
+  const retry=document.createElement('button');
+  retry.textContent='Some media could not load. Tap to retry';
+  retry.style.cssText='position:fixed;z-index:1000000;bottom:calc(26px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:max-content;max-width:90vw;border:0;border-radius:22px;padding:12px 18px;background:#242423;color:white;font:14px system-ui;cursor:pointer';
+  function resume(){retry.remove();for(const el of [...failed]){failed.delete(el);mapped.delete(el);if(el.isConnected)bind(el,true)}}
+  retry.onclick=resume;addEventListener('online',resume);
+  function bind(el,visible=false){
+   const record=mapped.get(el)||{};mapped.set(el,record);
+   for(const a of attrs){
+    const v=el.getAttribute(a);if(!v||record[a]===v)continue;
+    const prop=a.slice(8),name=v.replace(/^assets\//,'');
+    const small=name.replace(/\.jpg$/,'-sm.jpg');
+    if(!el.hasAttribute(prop)&&urls.has(small))el.setAttribute(prop,urls.get(small));
+    if(!visible&&!urls.has(name)&&el.tagName==='IMG'){
+      observer.observe(el);continue;
+    }
+    record[a]=v;
+    function apply(url){
+     if(el.getAttribute(a)!==v)return;
+     el.setAttribute(prop,url);
+     if(el.tagName==='SOURCE'&&el.parentElement?.tagName==='VIDEO'){
+      const movie=el.parentElement;movie.load();
+      if(movie.muted&&movie.isConnected&&movie.getBoundingClientRect().bottom>0&&movie.getBoundingClientRect().top<innerHeight)movie.play().catch(()=>{});
+     }
+    }
+    if(urls.has(name)){apply(urls.get(name));continue}
+    if(!model.manifest[name]){if(/^(blob:|data:)/.test(v))apply(v);continue}
+    file(name).then(apply).catch(()=>{if(el.isConnected){failed.add(el);document.body.append(retry)}});
+   }
+  }
+  function scan(node){if(node.nodeType!==1)return;if(node.matches(selector))bind(node);node.querySelectorAll(selector).forEach(el=>bind(el))}
+  new MutationObserver(changes=>{for(const rec of changes){
+    if(rec.type==='attributes')bind(rec.target,true);else rec.addedNodes.forEach(scan)
+  }}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:attrs});
+  const style=document.createElement('style');
+  style.textContent=model.css.replace(/url\(assets\/([\w.-]+)\)/g,(_,n)=>'url('+urls.get(n)+')');
+  document.documentElement.lang='en';
+  document.title=model.title;
+  document.head.querySelector('style').replaceWith(style);
+  document.body.replaceChildren();
+  document.body.insertAdjacentHTML('afterbegin',model.body);
+  const program=document.createElement('script');program.textContent=model.js;document.body.append(program);program.remove();
+  scan(document.body);
+}
+
 async function openPreview(key){
  let cache,cached;
  try{
