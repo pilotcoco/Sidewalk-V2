@@ -62,7 +62,7 @@ progress:indeterminate::-webkit-progress-bar{background:transparent}
 <script>
 (()=>{
 'use strict';
-const meta={"rounds":1000000,"salt":"dHqndGDhacmVlSINz/rUL6p7J5uSyhyL","wrapIV":"MzIh6GeBERwWer6b","wrapped":"CYl3VVG9yMrn/pbr3PMVgMfUsWRSAaixgQ8rPlaFwCy48opXBHgQfPthZ/LnzEk7","iv":"3RrBKwE/MdpmEJ0z","bundle":"068f7d8f1521d015afbc620475b8.bin","size":924563};
+const meta={"rounds":1000000,"salt":"dHqndGDhacmVlSINz/rUL6p7J5uSyhyL","wrapIV":"MzIh6GeBERwWer6b","wrapped":"CYl3VVG9yMrn/pbr3PMVgMfUsWRSAaixgQ8rPlaFwCy48opXBHgQfPthZ/LnzEk7","iv":"LjFZ+xcI0uea1CZ7","bundle":"068081270681820c6238f8defe8f.bin","size":2615767};
 const byId=id=>document.getElementById(id);
 const input=byId('access'),eye=byId('eye'),enter=byId('enter'),message=byId('message');
 const loading=byId('loading'),phase=byId('phase'),transfer=byId('transfer'),amount=byId('amount'),meter=byId('meter');
@@ -127,12 +127,12 @@ let reloadBundle=false;
 // Mounted only after the browser authenticates and decrypts the entry.
 async function mountPreview(model,key){
  const wait=t=>new Promise(r=>setTimeout(r,t));
- async function get(url,size){
+ async function get(url,size,priority){
   for(let attempt=0;attempt<3;attempt++){
    const ctrl=new AbortController();let timer;const alive=()=>{clearTimeout(timer);timer=setTimeout(()=>ctrl.abort(),75000)};
    try{
     alive();
-    const res=await fetch(url,{signal:ctrl.signal,credentials:'omit',referrerPolicy:'no-referrer',cache:attempt?'reload':'force-cache'});
+    const res=await fetch(url,{priority,signal:ctrl.signal,credentials:'omit',referrerPolicy:'no-referrer',cache:attempt?'reload':'force-cache'});
     if(!res.ok)throw Error('Network');
     const bytes=new Uint8Array(size);
     if(res.body){const reader=res.body.getReader();let pos=0;for(;;){
@@ -154,7 +154,7 @@ async function mountPreview(model,key){
   function priority(el){
    if(!el.isConnected)return -1;
    if(el.tagName!=='IMG')return el.tagName==='AUDIO'?0:2;
-   if(el.closest('[hidden]'))return 0;
+   if(el.closest('[hidden],[inert]'))return 0;
    const r=el.getBoundingClientRect();
    if(!r.width||!r.height||r.right<=0||r.left>=innerWidth||r.bottom<=0||r.top>=innerHeight)return 1;
    return r.width>=120?4:3;
@@ -171,7 +171,7 @@ async function mountPreview(model,key){
     if(best<0){pending.delete(name);resolve(null);continue}
     const [type,url,len]=model.manifest[name];
     active++;
-    get(url,len).then(raw=>save(name,raw,type)).then(resolve,reject).finally(()=>{
+    get(url,len,best>=3?'high':'low').then(raw=>save(name,raw,type)).then(resolve,reject).finally(()=>{
      active--;pending.delete(name);pump();
     });
    }
@@ -200,8 +200,10 @@ async function mountPreview(model,key){
     const v=el.getAttribute(a);if(!v||record[a]===v)continue;
     const prop=a.slice(8),name=v.replace(/^assets\//,'');
     const small=name.replace(/\.jpg$/,'-sm.jpg');
-    const preview=urls.get(small)||urls.get('preview:'+name.replace(/-sm\.jpg$/,'.jpg'));
-    if(preview&&!el.hasAttribute(prop))el.setAttribute(prop,preview);
+    // Assign a matching image immediately, even when the same DOM element
+    // has just switched product, colour or gallery frame.
+    const preview=urls.get(name)||urls.get(small)||urls.get('preview:'+name.replace(/-sm\.jpg$/,'.jpg'));
+    if(preview&&el.getAttribute(prop)!==preview)el.setAttribute(prop,preview);
     if(!visible&&!urls.has(name)&&el.tagName==='IMG'){
       observer.observe(el);continue;
     }
@@ -214,9 +216,17 @@ async function mountPreview(model,key){
       if(movie.muted&&movie.isConnected&&movie.getBoundingClientRect().bottom>0&&movie.getBoundingClientRect().top<innerHeight)movie.play().catch(()=>{});
      }
     }
-    if(urls.has(name)){apply(urls.get(name));continue}
+    if(urls.has(name)){
+     if(el.tagName!=='IMG')apply(urls.get(name));
+     continue;
+    }
     if(!model.manifest[name]){if(/^(blob:|data:)/.test(v))apply(v);continue}
-    file(name,el).then(apply).catch(()=>{if(el.isConnected){failed.add(el);document.body.append(retry)}});
+    file(name,el).then(apply).catch(()=>{
+     if(!el.isConnected||el.getAttribute(a)!==v)return;
+     failed.add(el);
+     // The local rendition remains usable even if the network goes down.
+     if(!preview)document.body.append(retry);
+    });
    }
   }
   function scan(node){if(node.nodeType!==1)return;if(node.matches(selector))bind(node);node.querySelectorAll(selector).forEach(el=>bind(el))}
