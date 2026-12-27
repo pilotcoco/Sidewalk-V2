@@ -1,112 +1,306 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light only">
-<meta name="theme-color" content="#ffffff">
-<title>SIDEWALK — Shop the look</title>
-<link rel="preload" href="m/39237b9d38f2e0b8c955.js" as="script" fetchpriority="high">
-<style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;scrollbar-width:none}*::-webkit-scrollbar{display:none}[hidden]{display:none!important}body,h1,h2,h3,p,form{margin:0}body{overflow:hidden;background:#eeedeb;color:#323232;font:500 14px/1.35 Fors,DM,Arial,sans-serif;-webkit-font-smoothing:antialiased;overscroll-behavior:none}button,input{font:inherit;color:inherit;border:0;background:none;padding:0;margin:0}button{cursor:pointer;touch-action:manipulation;user-select:none}button:active{opacity:.74}button:focus-visible,input:focus-visible{outline:2px solid #93755d;outline-offset:-2px}img{display:block;user-select:none;-webkit-user-drag:none}#phone{--status:54px;--bottom:20px;position:absolute;top:50%;left:50%;width:393px;height:852px;overflow:hidden;isolation:isolate;transform:translate(-50%,-50%) scale(var(--fit,1));border-radius:46px;background:#fff;box-shadow:0 0 0 6px #191919,0 0 0 7px #81807e,0 0 0 9px #393937,0 24px 52px 2px #39312732,0 8px 15px #19160f21;container-type:inline-size}.page{position:absolute;inset:0;background:#fff}.scroll{overflow-y:auto;overscroll-behavior-y:contain;touch-action:pan-y pinch-zoom}#status{position:absolute;left:0;right:0;top:0;z-index:12;height:var(--status);pointer-events:none;background:#fff;color:#303034;display:flex;align-items:center;padding:5px 32px 0 52px;font:600 17px/22px -apple-system,BlinkMacSystemFont,DM,sans-serif}#status .network{display:flex;align-items:center;margin-left:auto;gap:7px}.battery{width:25px;height:13px;border-radius:4px;border:1px solid #30303459;padding:1px;position:relative;margin-right:2px}.battery:before{content:"";display:block;background:currentColor;border-radius:2px;height:9px}.battery img{position:absolute;top:3.5px;right:-3px}@media (max-width:600px),(pointer:coarse) and (max-height:540px){#phone{inset:0;width:100%;height:100dvh;border-radius:0;transform:none;box-shadow:none;--status:env(safe-area-inset-top,0px);--bottom:max(14px,env(safe-area-inset-bottom,0px))}#status{display:none}body,html{background:#fff}.search input{font-size:16px}}@media (max-width:360px){.options{gap:14px}.options .pill{padding:5px 6px}.buy{gap:6px}}@media (max-width:600px) and (max-height:580px),(pointer:coarse) and (max-height:540px){#phone{max-width:480px;left:50%;transform:translate(-50%)}}@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}:root{color-scheme:only light}#status,.brand,.search,.commerce-head{background-color:#fff}#phone:before{content:"";position:absolute;inset:0 0 auto;height:var(--status);background:#fff;z-index:12;pointer-events:none}#status{z-index:13}#launcher{position:absolute;inset:0;background:#343b86;color:#fff}#launcher .wallpaper{display:block;width:100%;height:100%;pointer-events:none}@media (min-width:601px){#launcher:before{content:"";position:absolute;top:11px;left:50%;transform:translate(-50%);width:112px;height:32px;border-radius:20px;background:#050505}}#phone:has(#launcher):before,#phone:has(#launcher) #status{background:transparent;color:#fff}#phone:has(#launcher) #status .network{filter:brightness(0) invert(1);color:#303034}#launcher:after{content:"";position:absolute;bottom:max(9px,env(safe-area-inset-bottom,0px) / 3);left:50%;transform:translate(-50%);width:34%;height:5px;border-radius:5px;background:#fff;pointer-events:none}#launch-sidewalk{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:#fff;transition:transform .15s;outline-offset:4px}#launch-sidewalk:focus-visible{outline:2px solid white}#launch-sidewalk:active{transform:translate(-50%,-50%) scale(.94);opacity:.85}#launch-sidewalk img{width:64px;height:64px;border-radius:23%;background:#fff;box-shadow:0 2px 7px #17133035}#launch-sidewalk span{position:absolute;left:50%;top:calc(100% + 5px);transform:translate(-50%);font:500 12px/16px -apple-system,BlinkMacSystemFont,system-ui,sans-serif;text-shadow:0 1px 4px #101833a8}#launcher.opening{background:#fff}#launcher.opening .wallpaper,#launcher.opening #launch-sidewalk img,#launcher.opening #launch-sidewalk span{visibility:hidden}#launcher.opening:after{background:#171717}#phone:has(#launcher.opening) #status{color:#303034}#phone:has(#launcher.opening) #status .network{filter:none}#launcher.opening #launch-sidewalk{background:center / 117px auto no-repeat var(--wordmark);width:128px;height:64px;pointer-events:none}#launcher.opening #launch-sidewalk:after{content:"";position:absolute;left:calc(50% - 8px);top:calc(100% + 10px);width:14px;height:14px;border:1.5px solid #e7e7e7;border-top-color:#303034;border-radius:50%;animation:launching .85s linear infinite}@keyframes launching{to{transform:rotate(1turn)}}@media (prefers-reduced-motion:reduce){#launcher.opening #launch-sidewalk:after{animation:none}}
-</style><style id="app-style"></style>
-<link rel="preload" as="image" href="m/edc679278cc1c9d3272b.webp" fetchpriority="low">
-<link rel="preload" as="image" href="m/295da49956a0d0cd3c38.webp" fetchpriority="low">
-<link rel="preload" as="image" href="m/688c11b7060e6ea233fd.webp" fetchpriority="low">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive,noimageindex">
+<meta name="referrer" content="no-referrer">
+<title>SIDEWALK · Private preview</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;color:#272624;background:#f8f7f5;font:14px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",sans-serif}
+main{width:min(320px,calc(100% - 48px));margin:32px 0 10vh}
+h1{text-align:center;font:normal 43px/.98 "Times New Roman",serif;margin:0;letter-spacing:-2px;transform:scaleX(.78)}
+h1 span{position:relative;display:inline-block}
+h1 sup{position:absolute;left:calc(100% + 7px);top:3px;transform:scaleX(1.282);transform-origin:left;font:600 11px/1.2 -apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;letter-spacing:.04em}
+p{font-size:10px;text-transform:uppercase;letter-spacing:.23em;text-align:center;margin:14px 0 46px;color:#77746f}
+form{display:grid;gap:14px}
+label{font-weight:500;font-size:13px}
+input,button{font:inherit;border:0;color:inherit;background:none}
+.field{position:relative}
+input{border:1px solid #d1cfcb;background:#fff;width:100%;height:50px;padding:0 48px 0 15px;border-radius:8px;font-size:16px}
+input::placeholder{font-size:14px;color:#94928e}
+:focus-visible{outline:2px solid #716c61;outline-offset:2px}
+button{cursor:pointer}
+#eye{display:grid;place-content:center;position:absolute;top:1px;right:1px;width:48px;height:48px}
+svg{fill:none;stroke:#575653;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+#eye[aria-pressed=false] line{display:none}
+#enter{height:50px;background:#292826;color:white;border-radius:28px;font-weight:500;letter-spacing:.08em;transition:opacity .15s}
+#enter:disabled{opacity:.64;cursor:wait}
+output,#loading{grid-area:4/1;min-height:38px;font-size:13px}
+output{text-align:center;color:#914531}
+#loading{color:#5f625e;font-size:12px}
+#loading div{display:flex;align-items:baseline;gap:8px;margin-bottom:8px;font-variant-numeric:tabular-nums}
+#transfer{white-space:nowrap;color:#686e68}
+#amount{margin-left:auto;color:#35483a;font-weight:600}
+progress{display:block;width:100%;height:4px;border:0;appearance:none;-webkit-appearance:none;overflow:hidden;background:#e2e2db;border-radius:4px;accent-color:#35483a}
+progress::-webkit-progress-bar{background:#e2e2db}
+progress::-webkit-progress-value{background:#35483a;border-radius:4px}
+progress::-moz-progress-bar{background:#35483a;border-radius:4px}
+progress:indeterminate{background:linear-gradient(90deg,#e2e2db 25%,#728678 50%,#e2e2db 75%) 100% 0/220% 100%;animation:working 1.25s ease-in-out infinite}
+progress:indeterminate::-webkit-progress-bar{background:transparent}
+@keyframes working{to{background-position:-100% 0}}
+@media(prefers-reduced-motion:reduce){progress:indeterminate{animation:none;background:#96a79b}}
+</style>
 </head>
 <body>
-
-<svg aria-hidden="true" width="0" height="0" style="position:absolute">
- <defs>
-  <filter id="sage-black" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
-   <feColorMatrix in="SourceGraphic" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -19.5 19.5 0 0 1.76" result="cool"/>
-   <feColorMatrix in="SourceGraphic" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 -11 11 0 2.05" result="neutral"/>
-   <feComposite in="cool" in2="neutral" operator="in" result="cloth"/>
-   <feColorMatrix in="SourceGraphic" type="saturate" values=".045" result="tone"/>
-   <feComponentTransfer in="tone">
-    <feFuncR type="table" tableValues=".012 .038 .073 .119 .181 .273 .443 .64 .8 .9 1"/>
-    <feFuncG type="table" tableValues=".013 .042 .079 .126 .19 .284 .451 .65 .8 .9 1"/>
-    <feFuncB type="table" tableValues=".016 .05 .089 .142 .208 .302 .47 .66 .8 .9 1"/>
-   </feComponentTransfer>
-   <feComposite in2="cloth" operator="in" result="black"/>
-   <feColorMatrix in="tone" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 -3.33 0 2.33 0" result="shadows"/>
-   <feComposite in="black" in2="shadows" operator="in" result="foreground"/>
-   <feComposite in="foreground" in2="SourceGraphic" operator="over"/>
-  </filter>
- </defs>
-</svg>
-<main id="phone">
-  <audio id="jazz" loop preload="none" src="m/da9611670057ed0bf697.mp3"></audio>
-  <div id="status" aria-hidden="true">9:41<div class="network"><img alt="" src="data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjE5LjIiIGhlaWdodD0iMTIuMjI2NCIgdmlld0JveD0iMCAwIDE5LjIgMTIuMjI2NCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggaWQ9IkNlbGx1bGFyIENvbm5lY3Rpb24iIGQ9Ik0xOS4yIDEuMTQ2MjNDMTkuMiAwLjUxMzE4MyAxOC43MjI0IDAgMTguMTMzMyAwSDE3LjA2NjdDMTYuNDc3NiAwIDE2IDAuNTEzMTgzIDE2IDEuMTQ2MjNWMTEuMDgwMkMxNiAxMS43MTMyIDE2LjQ3NzYgMTIuMjI2NCAxNy4wNjY3IDEyLjIyNjRIMTguMTMzM0MxOC43MjI0IDEyLjIyNjQgMTkuMiAxMS43MTMyIDE5LjIgMTEuMDgwMlYxLjE0NjIzWk0xMS43NjU5IDIuNDQ1MjhIMTIuODMyNkMxMy40MjE3IDIuNDQ1MjggMTMuODk5MiAyLjk3MDc4IDEzLjg5OTIgMy42MTkwMlYxMS4wNTI3QzEzLjg5OTIgMTEuNzAwOSAxMy40MjE3IDEyLjIyNjQgMTIuODMyNiAxMi4yMjY0SDExLjc2NTlDMTEuMTc2OCAxMi4yMjY0IDEwLjY5OTIgMTEuNzAwOSAxMC42OTkyIDExLjA1MjdWMy42MTkwMkMxMC42OTkyIDIuOTcwNzggMTEuMTc2OCAyLjQ0NTI4IDExLjc2NTkgMi40NDUyOFpNNy40MzQxMSA1LjA5NDMzSDYuMzY3NDVDNS43NzgzNCA1LjA5NDMzIDUuMzAwNzggNS42MjY1MiA1LjMwMDc4IDYuMjgzMDFWMTEuMDM3N0M1LjMwMDc4IDExLjY5NDIgNS43NzgzNCAxMi4yMjY0IDYuMzY3NDUgMTIuMjI2NEg3LjQzNDExQzguMDIzMjIgMTIuMjI2NCA4LjUwMDc4IDExLjY5NDIgOC41MDA3OCAxMS4wMzc3VjYuMjgzMDFDOC41MDA3OCA1LjYyNjUyIDguMDIzMjIgNS4wOTQzMyA3LjQzNDExIDUuMDk0MzNaTTIuMTMzMzMgNy41Mzk2MkgxLjA2NjY3QzAuNDc3NTYzIDcuNTM5NjIgMCA4LjA2NDIxIDAgOC43MTEzMlYxMS4wNTQ3QzAgMTEuNzAxOCAwLjQ3NzU2MyAxMi4yMjY0IDEuMDY2NjcgMTIuMjI2NEgyLjEzMzMzQzIuNzIyNDQgMTIuMjI2NCAzLjIgMTEuNzAxOCAzLjIgMTEuMDU0N1Y4LjcxMTMyQzMuMiA4LjA2NDIxIDIuNzIyNDQgNy41Mzk2MiAyLjEzMzMzIDcuNTM5NjJaIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGNsaXAtcnVsZT0iZXZlbm9kZCIgZmlsbD0iIzMwMzAzNCIgZmlsbC1vcGFjaXR5PSIwLjk5Ii8+Cjwvc3ZnPgo="><img alt="" src="data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjE3LjE0MTciIGhlaWdodD0iMTIuMzI4MyIgdmlld0JveD0iMCAwIDE3LjE0MTcgMTIuMzI4MyIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggaWQ9IldpZmkiIGQ9Ik04LjU3MTMgMi40NjYyOEMxMS4wNTg0IDIuNDY2MzkgMTMuNDUwNCAzLjM4ODQ3IDE1LjI1MjkgNS4wNDE5NUMxNS4zODg3IDUuMTY5NiAxNS42MDU2IDUuMTY3OTkgMTUuNzM5MyA1LjAzODM0TDE3LjAzNjggMy43NzQ4N0MxNy4xMDQ1IDMuNzA5MTEgMTcuMTQyMiAzLjYyMDA0IDE3LjE0MTcgMy41MjczNUMxNy4xNDExIDMuNDM0NjcgMTcuMTAyMyAzLjM0NjAzIDE3LjAzMzggMy4yODEwNEMxMi4zMDI4IC0xLjA5MzY4IDQuODM5MDcgLTEuMDkzNjggMC4xMDgwNTYgMy4yODEwNEMwLjAzOTUyNCAzLjM0NTk4IDAuMDAwNjM5NzY2IDMuNDM0NiA3LjgyMzk4ZS0wNiAzLjUyNzI4Qy0wLjAwMDYyNDExOCAzLjYxOTk2IDAuMDM3MDQ4MyAzLjcwOTA2IDAuMTA0Njg5IDMuNzc0ODdMMS40MDI1NSA1LjAzODM0QzEuNTM2MTUgNS4xNjgxOSAxLjc1MzI3IDUuMTY5OCAxLjg4ODkzIDUuMDQxOTVDMy42OTE2NyAzLjM4ODM2IDYuMDgzOTUgMi40NjYyOCA4LjU3MTMgMi40NjYyOFpNOC41Njc5NSA2LjY4NjU2QzkuOTI1MjcgNi42ODY0NyAxMS4yMzQxIDcuMTk4MjEgMTIuMjQwMyA4LjEyMjM0QzEyLjM3NjMgOC4yNTM1IDEyLjU5MDcgOC4yNTA2NSAxMi43MjM0IDguMTE1OTNMMTQuMDEwNiA2Ljc5NjYzQzE0LjA3ODQgNi43Mjc0MiAxNC4xMTYxIDYuNjMzNTUgMTQuMTE1MSA2LjUzNTk5QzE0LjExNDEgNi40Mzg0NCAxNC4wNzQ2IDYuMzQ1MzYgMTQuMDA1NCA2LjI3NzU3QzEwLjk0MTYgMy4zODY3MiA2LjE5Njg4IDMuMzg2NzIgMy4xMzMwNSA2LjI3NzU3QzMuMDYzODQgNi4zNDUzNiAzLjAyNDM1IDYuNDM4NDkgMy4wMjM0NSA2LjUzNjA3QzMuMDIyNTQgNi42MzM2NSAzLjA2MDI4IDYuNzI3NTIgMy4xMjgyMiA2Ljc5NjYzTDQuNDE1MTMgOC4xMTU5M0M0LjU0Nzc4IDguMjUwNjUgNC43NjIxNSA4LjI1MzUgNC44OTgyMyA4LjEyMjM0QzUuOTAzNjggNy4xOTg4MiA3LjIxMTUyIDYuNjg3MTMgOC41Njc5NSA2LjY4NjU2Wk0xMS4wOTI0IDkuNDgwMTFDMTEuMDk0MyA5LjU4NTQ2IDExLjA1NzIgOS42ODcwMyAxMC45ODk5IDkuNzYwODRMOC44MTMyNyAxMi4yMTU2QzguNzQ5NDYgMTIuMjg3NyA4LjY2MjQ3IDEyLjMyODMgOC41NzE3IDEyLjMyODNDOC40ODA5MyAxMi4zMjgzIDguMzkzOTQgMTIuMjg3NyA4LjMzMDEzIDEyLjIxNTZMNi4xNTMxIDkuNzYwODRDNi4wODU4NSA5LjY4Njk3IDYuMDQ4ODYgOS41ODUzNyA2LjA1MDg1IDkuNDgwMDJDNi4wNTI4NCA5LjM3NDY3IDYuMDkzNjUgOS4yNzQ5MSA2LjE2MzY0IDkuMjA0MjlDNy41NTM3NCA3Ljg5MDQgOS41ODk2NiA3Ljg5MDQgMTAuOTc5OCA5LjIwNDI5QzExLjA0OTcgOS4yNzQ5NyAxMS4wOTA0IDkuMzc0NzYgMTEuMDkyNCA5LjQ4MDExWiIgZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGZpbGw9IiMzMDMwMzQiIGZpbGwtb3BhY2l0eT0iMC45OSIvPgo8L3N2Zz4K"><div class="battery"><img alt="" src="data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjEuMzI4MDQiIGhlaWdodD0iNC4wNzU0NyIgdmlld0JveD0iMCAwIDEuMzI4MDQgNC4wNzU0NyIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggaWQ9IkNhcCIgb3BhY2l0eT0iMC40IiBkPSJNMCAwVjQuMDc1NDdDMC44MDQ3MzEgMy43MzAzIDEuMzI4MDQgMi45MjczNCAxLjMyODA0IDIuMDM3NzRDMS4zMjgwNCAxLjE0ODEzIDAuODA0NzMxIDAuMzQ1MTY5IDAgMCIgZmlsbD0iIzMwMzAzNCIgZmlsbC1vcGFjaXR5PSIwLjk5Ii8+Cjwvc3ZnPgo="></div></div></div>
-  <section id="launcher" style="--wordmark:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMTciIGhlaWdodD0iMzYiIHZpZXdCb3g9IjAgMCAxMTcgMzYiPgo8ZyBmaWxsPSIjMDAwIj4KICA8cmVjdCB3aWR0aD0iMyIgaGVpZ2h0PSIzIi8+PHJlY3QgeD0iNDIiIHdpZHRoPSIzIiBoZWlnaHQ9IjMiLz48cmVjdCB4PSIxMTQiIHdpZHRoPSIzIiBoZWlnaHQ9IjMiLz4KICA8cmVjdCB5PSIzMyIgd2lkdGg9IjMiIGhlaWdodD0iMyIvPjxyZWN0IHg9Ijg4IiB5PSIzMyIgd2lkdGg9IjMiIGhlaWdodD0iMyIvPjxyZWN0IHg9IjExNCIgeT0iMzMiIHdpZHRoPSIzIiBoZWlnaHQ9IjMiLz4KPC9nPgo8ZyBpZD0ic2lkZXdhbGsiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDcuOTgxIDEwLjQ4OTMpIj4KPHBhdGggZD0iTTUuMjIyMTIgMTUuMDIxNEM0LjE4MTg1IDE1LjAyMTQgMy4yNjY0MiAxNC44MzQxIDIuNDc1ODIgMTQuNDU5NkMxLjY5OTA5IDE0LjA3MTMgMS4wOTU3NCAxMy41MzAzIDAuNjY1NzY4IDEyLjgzNjhDMC4yMzU3OTMgMTIuMTQzMyAwLjAxMzg3MDIgMTEuMzQ1OCAwIDEwLjQ0NDJIMi4zMzAxOUMyLjM1NzkzIDExLjE5MzIgMi42MTQ1MyAxMS43OTY2IDMuMDk5OTggMTIuMjU0M0MzLjU5OTMxIDEyLjcxMiA0LjI5OTc1IDEyLjk0MDkgNS4yMDEzMSAxMi45NDA5QzYuMDE5NjUgMTIuOTQwOSA2LjY1NzY4IDEyLjc2MDUgNy4xMTUzOSAxMi4zOTk5QzcuNTg2OTggMTIuMDM5MyA3LjgyMjc3IDExLjU0NjkgNy44MjI3NyAxMC45MjI4QzcuODIyNzcgMTAuNDM3MyA3LjY4NDA3IDEwLjA0MiA3LjQwNjY3IDkuNzM2ODVDNy4xNDMxMyA5LjQzMTcxIDYuODEwMjUgOS4xODg5OCA2LjQwODAxIDkuMDA4NjdDNi4wMDU3OCA4LjgxNDQ5IDUuNDQ0MDQgOC41OTk1IDQuNzIyNzkgOC4zNjM3MUMzLjc3OTYyIDguMDQ0NjkgMy4wMjM3IDcuNzQ2NDggMi40NTUwMiA3LjQ2OTA4QzEuODg2MzQgNy4xNzc4MSAxLjM5Mzk1IDYuNzQ3ODMgMC45Nzc4NDYgNi4xNzkxNkMwLjU3NTYxMiA1LjYxMDQ4IDAuMzc0NDk0IDQuODYxNDkgMC4zNzQ0OTQgMy45MzIxOUMwLjM3NDQ5NCAzLjE4MzIgMC41NzU2MTIgMi41MTA1IDAuOTc3ODQ2IDEuOTE0MDhDMS4zOTM5NSAxLjMxNzY2IDEuOTYyNjMgMC44NTMwMTQgMi42ODM4OCAwLjUyMDEzMUMzLjQxODk5IDAuMTczMzc3IDQuMjQ0MjcgMCA1LjE1OTcgMEM2LjAxOTY1IDAgNi44MDMzMSAwLjE4MDMxMiA3LjUxMDY5IDAuNTQwOTM1QzguMjMxOTQgMC44ODc2OSA4LjgwNzU1IDEuMzg3MDIgOS4yMzc1MyAyLjAzODkxQzkuNjgxMzcgMi42NzY5NCA5LjkxMDIzIDMuNDE4OTkgOS45MjQxIDQuMjY1MDdINy42MTQ3MkM3LjU4Njk4IDMuNjI3MDUgNy4zNDQyNSAzLjEwNjkyIDYuODg2NTMgMi43MDQ2OEM2LjQ0MjY5IDIuMjg4NTggNS44NDYyNyAyLjA4MDUyIDUuMDk3MjggMi4wODA1MkM0LjQwMzc4IDIuMDgwNTIgMy44MzUxIDIuMjQ2OTcgMy4zOTEyNSAyLjU3OTg1QzIuOTQ3NDEgMi45MTI3MyAyLjcyNTQ5IDMuMzc3MzggMi43MjU0OSAzLjk3MzhDMi43MjU0OSA0LjQzMTUyIDIuODU3MjUgNC44MTI5NSAzLjEyMDc5IDUuMTE4MDlDMy4zODQzMiA1LjQyMzIzIDMuNzE3MiA1LjY2NTk2IDQuMTE5NDQgNS44NDYyN0M0LjUzNTU0IDYuMDI2NTggNS4wOTAzNSA2LjIyNzcgNS43ODM4NiA2LjQ0OTYyQzYuNzI3MDMgNi43Njg2NCA3LjQ4Mjk1IDcuMDczNzggOC4wNTE2MyA3LjM2NTA1QzguNjM0MTggNy42NTYzMyA5LjEzMzUgOC4wOTMyNCA5LjU0OTYxIDguNjc1NzlDOS45NjU3MSA5LjI1ODMzIDEwLjE3MzggMTAuMDIxMiAxMC4xNzM4IDEwLjk2NDRDMTAuMTczOCAxMS43MjcyIDkuOTY1NzEgMTIuNDIwNyA5LjU0OTYxIDEzLjA0NDlDOS4xMzM1IDEzLjY1NTIgOC41NTA5NSAxNC4xNDA2IDcuODAxOTcgMTQuNTAxM0M3LjA1Mjk4IDE0Ljg0OCA2LjE5MzAzIDE1LjAyMTQgNS4yMjIxMiAxNS4wMjE0WiIgZmlsbD0iYmxhY2siLz4KPHBhdGggZD0iTTE1LjM3NzIgMTQuNzkyNUgxMy4wODg2VjAuMjI4ODU3SDE1LjM3NzJWMTQuNzkyNVoiIGZpbGw9ImJsYWNrIi8+CjxwYXRoIGQ9Ik0xOS4yMjIxIDE0Ljc5MjVWMC4yMjg4NTdIMjMuNTA4QzI1LjE0NDYgMC4yMjg4NTcgMjYuNTY2MyAwLjUzNDAwMSAyNy43NzMgMS4xNDQyOUMyOC45OTM2IDEuNzQwNyAyOS45Mjk5IDIuNTkzNzIgMzAuNTgxOCAzLjcwMzMzQzMxLjI0NzUgNC43OTkwOCAzMS41ODA0IDYuMDY4MiAzMS41ODA0IDcuNTEwNjlDMzEuNTgwNCA4Ljk1MzE5IDMxLjI0NzUgMTAuMjI5MiAzMC41ODE4IDExLjMzODlDMjkuOTI5OSAxMi40MzQ2IDI4Ljk5MzYgMTMuMjg3NiAyNy43NzMgMTMuODk3OUMyNi41NjYzIDE0LjQ5NDMgMjUuMTQ0NiAxNC43OTI1IDIzLjUwOCAxNC43OTI1SDE5LjIyMjFaTTIzLjUwOCAxMi42NDk2QzI0LjY4NjkgMTIuNjQ5NiAyNS43MDY0IDEyLjQ0MTUgMjYuNTY2MyAxMi4wMjU0QzI3LjQyNjMgMTEuNTk1NSAyOC4wODUxIDEwLjk5MjEgMjguNTQyOCAxMC4yMTU0QzI5LjAwMDYgOS40Mzg2NCAyOS4yMjk0IDguNTM3MDggMjkuMjI5NCA3LjUxMDY5QzI5LjIyOTQgNi40ODQzIDI5LjAwMDYgNS41ODI3NCAyOC41NDI4IDQuODA2MDFDMjguMDg1MSA0LjAyOTI4IDI3LjQyNjMgMy40MjU5MyAyNi41NjYzIDIuOTk1OTVDMjUuNzA2NCAyLjU2NTk4IDI0LjY4NjkgMi4zNTA5OSAyMy41MDggMi4zNTA5OUgyMS41MTA3VjEyLjY0OTZIMjMuNTA4WiIgZmlsbD0iYmxhY2siLz4KPHBhdGggZD0iTTM2Ljc4OTUgOC4zNDI5VjEyLjY0OTZINDIuOTQ3OVYxNC43OTI1SDM0LjUwMDlWMC4yMjg4NTdINDIuNzM5OFYyLjM1MDk5SDM2Ljc4OTVWNi4xOTk5Nkg0Mi41MzE4VjguMzQyOUgzNi43ODk1WiIgZmlsbD0iYmxhY2siLz4KPHBhdGggZD0iTTU4LjkxOTMgMTAuNzc3MUw2Mi4yMDY1IDAuMjI4ODU3SDY0LjYxOTlMNTkuNzkzMSAxNC43OTI1SDU4LjA2NjNMNTQuNjEyNiA0LjE2MTA1TDUxLjE1ODkgMTQuNzkyNUg0OS40NTI5TDQ0LjYyNjEgMC4yMjg4NTdINDcuMDgxMUw1MC4zNDc1IDEwLjcxNDdMNTMuNzgwNCAwLjIyODg1N0g1NS40NjU2TDU4LjkxOTMgMTAuNzc3MVoiIGZpbGw9ImJsYWNrIi8+CjxwYXRoIGQ9Ik03Ny4zNzA1IDE0Ljc5MjVINzQuOTE1NEw3My41ODM5IDExLjI5NzJINjcuNDQ2NEw2Ni4xMTQ4IDE0Ljc5MjVINjMuNzAxNEw2OS41MDYxIDAuMjI4ODU3SDcxLjU2NThMNzcuMzcwNSAxNC43OTI1Wk03Mi44MTQxIDkuMTU0MzFMNzAuNTI1NSAzLjE4MzJMNjguMjM3IDkuMTU0MzFINzIuODE0MVoiIGZpbGw9ImJsYWNrIi8+CjxwYXRoIGQ9Ik04Ny4zODg3IDE0Ljc5MjVINzkuNTQ1MVYwLjIyODg1N0g4MS44MzM3VjEyLjY0OTZIODcuMzg4N1YxNC43OTI1WiIgZmlsbD0iYmxhY2siLz4KPHBhdGggZD0iTTk0LjQ4NDcgNy4yNjEwM0wxMDEuMDM4IDE0Ljc5MjVIOTguMTA0OEw5Mi4xNzUzIDcuOTA1OTlWMTQuNzkyNUg4OS44ODY4VjAuMjI4ODU3SDkyLjE3NTNWNi44MjQxMkw5Ny44MTM2IDAuMjI4ODU3SDEwMC41Nkw5NC40ODQ3IDcuMjYxMDNaIiBmaWxsPSJibGFjayIvPgo8L2c+Cjwvc3ZnPgo=)" aria-label="iOS Home Screen">
-    <svg class="wallpaper" aria-hidden="true" viewBox="0 0 393 852" preserveAspectRatio="xMidYMid slice">
-      <defs>
-        <linearGradient id="sky" x2=".12" y2=".91">
-          <stop stop-color="#192853"/><stop offset=".23" stop-color="#707bca"/>
-          <stop offset=".47" stop-color="#eec8d4"/><stop offset=".64" stop-color="#ffbe92"/>
-          <stop offset="1" stop-color="#877bb8"/>
-        </linearGradient>
-        <radialGradient id="dawn" cx="1" cy=".49" r=".55">
-          <stop stop-color="#fff5cb"/><stop offset=".42" stop-color="#ffccb6"/>
-          <stop offset="1" stop-color="#ef9dce" stop-opacity="0"/>
-        </radialGradient>
-        <linearGradient id="silk" x1=".14" x2=".95" y2=".65">
-          <stop stop-color="#f9e3ec"/><stop offset=".07" stop-color="#dcbcd9"/>
-          <stop offset=".37" stop-color="#8773bc"/><stop offset=".69" stop-color="#444590"/>
-          <stop offset="1" stop-color="#343b86"/>
-        </linearGradient>
-        <linearGradient id="tide" x1=".77" y1=".08" x2=".28" y2=".9">
-          <stop stop-color="#bddaf9"/><stop offset=".15" stop-color="#8199ef"/>
-          <stop offset=".54" stop-color="#3c59bb"/><stop offset="1" stop-color="#192a67"/>
-        </linearGradient>
-        <linearGradient id="deep" x1="0" y1=".09" x2=".82" y2=".86">
-          <stop stop-color="#82c4ed"/><stop offset=".38" stop-color="#386eba"/>
-          <stop offset=".7" stop-color="#193b84"/><stop offset="1" stop-color="#0e2056"/>
-        </linearGradient>
-      </defs>
-      <path fill="url(#sky)" d="M0 0H393V852H0Z"/>
-      <path fill="url(#dawn)" d="M0 0H393V852H0Z"/>
-      <path fill="url(#silk)" d="M0 171C233 201 190 444 393 518V852H0Z"/>
-      <path fill="url(#tide)" d="M393 350C274 387 282 520 146 549C83 563 39 548 0 543V852H393Z"/>
-      <path fill="url(#deep)" d="M0 472C91 639 311 503 393 749V852H0Z"/>
-    </svg>
-    <button id="launch-sidewalk" type="button" aria-label="Open Sidewalk">
-      <img src="data:image/webp;base64,UklGRg4IAABXRUJQVlA4TAEIAAAvv8AvAIU9bPvPubHemai23SZd73Xqrm3btm3bPrZt2y7W3nSTqd2mSDLz/X4+zx+/30xmzhTHjej/BLDN/9v8v83/2/y/TZJmZlXiZuabOjOzym3hO5wyc/LdWBVEfjNpn+kvYZsy4+7JM08Br1CTdDKxCgLfUJ1+R9yURU6WmrZ+Ttt96r1YFUR+M2W/mS9hmzLj3qm7n1ahrUJ39ypxd9/kubtv/fzHuYUQohdxM0uxdPfSrFQHM/NiblaCmXmKm1kpbmYlmZmnuZl59cRI0oOnlNFD8BIq6bgXcYo74CWU341qNuf973/2i3/tJDo461talyZsYWsul2tdsCqAB0+zBa25oi0bKORyrZ1pzpp5Sym2KNeyHgdsYcsSijr51tZFXkJc0Dq/kHDPty5oXoZXR+TFIxskqemzGAS+Jh2AOxsa1a17jx49+u98yhfWYA44a0dku3Xvkeytb9G+S1ZPExLGiWpcjQPGa93rG17BiPy9vm5AM5YSmVObadyApzgrRmV6vYHhkYvU0P8VrCoiX65TJpHVlTiBL0t748aG0coqNaPhLwS3xJpByii1Rl+Fq6V9cQdjYV/pu0Qg8Lg0DZzIVWrQw8Qis6TRpSwfrLrXMAo8qGzm+xjVaLzXR5l+Fzx++66q13PElH1Sxiiz3dRJk8fWSlkdshZPDFZmh6mTJ0+ePHXiL+BXUo9mDAJfUDedn3Bnf+kBAs7yYarTTh142mxpTElDVP86VuCzqtOHCVRl4DZp+NsY4UTVjG6jkNg7ZbT0R4JteOuZRnXTfh24s2aQNJvoSZz2CdLHCGAcr3qNbMMx3u2hzByMwMdVm8nq+8QSRneh7nXy/KpbjW4mUJ3GodKtdIQ8rT2k35LvUgRnw3lq0K3EYkZ64ArpaAxjUT9la/RDIoGPSVPA3dlHPc/I6sTK8M6wjE4jepU4B0kP0uF4/Nxjj75NoUvBPRaMc5Tt9g6xSPRUIr+QBizGAp+TJnTXhUQ3jpbuJRCZndWU5cPVex5WtldZMUnaO+9OlQYukLZbjsdoDhC6FAEiy4ZID1FImYOR7mycIH2ZYByr7NcnaMw6jIV9pTkYgeuk+zlfeoRQrtrXOFjafilGtUZ+ojrt8p128I5CsHIRuEbaD0v5O/mQdIhcIZ1FYMkANXKK9BPyfE2a7LizepR6vs3vpF068XI13yANfIVI9RpXqyarcVf8pkA0yhb5pjSynURm/E477LDDjhMnr8Yjv5RGtsGXpMv5nHQpec6S7iEQ+ax0DOZTpR8Qy9T/HGXqf0qgit39gd7KSNrhIx14Bf4m9VuapmRGPVfgzsZG6adwqvQTFg3Sdu20jZRmYzj7St+ig2ekE7GyDFZG9bqNTqraI4se/UBWymrmYrx8f5L6L0/r0atXr169uw9ZgRO5UrqaZcM1rg2Ol37FT6VJjhuzMhq/gUBLb/VsxsrTY6w0eC6xmtxiAJtz43A1aN9I+b4gjc2n6AfL5rW0tLzfGoHIL6WJfEe6kE4+L13DFdLdBALXSrcQiJwmPUIoxxD1/OUuUuNiYhUlLbiz/nzV61t0lilwvnQ4MWUuRnFnY5P0xpXSDymwoK92bt9JmVmYs3qktMMe02dM32O8tHMnXpaa997qldVuG7Fqcdpz85c6HgM+U7qmXIH3+kpPU0iZRbBkgshV0tW7amwbbhyuHo/31mTDI59XTUbpmax+SCxL3cv8qKZOx2FeJZHfZLpNWIVBnmukk8h34Q8UzEKgYz9p6CJiFzztl1K3Bl1AJPBh1fat1d0EnP1UU1PfkKzP1ugkLG0d0czM016Hj6tBVxOrxGjuIX2DEKNxuHQFnV34IxGcefuqm54lespcjBKdjRNVU6MfEDHmdVdWmoUZf8+o959z7zY3N7+7+JtSj/coJMZsxEkWy3OHGvQkoTowDpeG/x53nlGdvtalb618P/fmd8/tqQadg3vaj1a05HK5XMtKHIhcpToNW42DcbDqNdnwyFXSCRiA45Okh8knRry1oDWXy7WspkiMnKZ6fYVQLX+tU03tHmedtpPqtbcT+Iq0b8oY1fTs26dvvaSMrojuOGuGqKZXn2R/XUZM+YUadDoRCDyv7rqb4KwZKX2XgiXzPCHtGozZytb27tOnT5/+ugWWD1XD65h7x76qbfgdsSowvtlTGUnKaMZiPPBFaa/E+lHKquj0H2NOYpAySq3VWSlO+wTpawTAeKdB+hsx8CmpcQNO0nivl/Qj+LsySq3VVbBssGpfxTCWTpQGvoxVBcY7F4yuk3ru+lQ7TuQHI0aeijvte41uampqmjjpqHv+FIhOom3amKb07YfcnELkjgHTluMAzsn9Dy/gzlkjhz5IJN24cMSw6+HVsU2NTcnthzwIq2aM2f5dDCKv7TJx6BGdeFUQnY1v/G1WS8QMwEMIJGNIRgCLFA2lRopaIVLUYyE64PkQzCnuVgidjofihQiEEJykuRVsY55qtUDSg1NejyE6lXXcizmeSDqlOhU2p7o9xmhOurt7iheldC+5BHeKuztJd++CuwNeKuDunoYnq+g/sN3dN0/u7pVzd6/clv/6trXtm6fC2ra1oWLta9vWV8hhr6H9Lsc2P5FfDRg34HfEihiX9xu6F3iFmqRTiJujH6lOP69Q5BSp6R/ipM3TD1Wnn1XspH+IOy84++PY5sd49ZzLznkdq4jx8bMvuLNCW4UhhLh58hCCVyyGECq3zf//hzcA" alt="" width="64" height="64">
-      <span>Sidewalk</span>
-    </button>
-  </section>
-  <section class="page" id="home" data-header="designers" aria-label="Outfits" hidden>
-    <header class="brand">
-      <button id="top" aria-label="Sidewalk · Back to top"><span class="home-mark"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMTciIGhlaWdodD0iMzYiIHZpZXdCb3g9IjAgMCAxMTcgMzYiPgo8ZyBmaWxsPSIjMDAwIj4KICA8cmVjdCB3aWR0aD0iMyIgaGVpZ2h0PSIzIi8+PHJlY3QgeD0iNDIiIHdpZHRoPSIzIiBoZWlnaHQ9IjMiLz48cmVjdCB4PSIxMTQiIHdpZHRoPSIzIiBoZWlnaHQ9IjMiLz4KICA8cmVjdCB5PSIzMyIgd2lkdGg9IjMiIGhlaWdodD0iMyIvPjxyZWN0IHg9Ijg4IiB5PSIzMyIgd2lkdGg9IjMiIGhlaWdodD0iMyIvPjxyZWN0IHg9IjExNCIgeT0iMzMiIHdpZHRoPSIzIiBoZWlnaHQ9IjMiLz4KPC9nPgo8ZyBpZD0ic2lkZXdhbGsiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDcuOTgxIDEwLjQ4OTMpIj4KPHBhdGggZD0iTTUuMjIyMTIgMTUuMDIxNEM0LjE4MTg1IDE1LjAyMTQgMy4yNjY0MiAxNC44MzQxIDIuNDc1ODIgMTQuNDU5NkMxLjY5OTA5IDE0LjA3MTMgMS4wOTU3NCAxMy41MzAzIDAuNjY1NzY4IDEyLjgzNjhDMC4yMzU3OTMgMTIuMTQzMyAwLjAxMzg3MDIgMTEuMzQ1OCAwIDEwLjQ0NDJIMi4zMzAxOUMyLjM1NzkzIDExLjE5MzIgMi42MTQ1MyAxMS43OTY2IDMuMDk5OTggMTIuMjU0M0MzLjU5OTMxIDEyLjcxMiA0LjI5OTc1IDEyLjk0MDkgNS4yMDEzMSAxMi45NDA5QzYuMDE5NjUgMTIuOTQwOSA2LjY1NzY4IDEyLjc2MDUgNy4xMTUzOSAxMi4zOTk5QzcuNTg2OTggMTIuMDM5MyA3LjgyMjc3IDExLjU0NjkgNy44MjI3NyAxMC45MjI4QzcuODIyNzcgMTAuNDM3MyA3LjY4NDA3IDEwLjA0MiA3LjQwNjY3IDkuNzM2ODVDNy4xNDMxMyA5LjQzMTcxIDYuODEwMjUgOS4xODg5OCA2LjQwODAxIDkuMDA4NjdDNi4wMDU3OCA4LjgxNDQ5IDUuNDQ0MDQgOC41OTk1IDQuNzIyNzkgOC4zNjM3MUMzLjc3OTYyIDguMDQ0NjkgMy4wMjM3IDcuNzQ2NDggMi40NTUwMiA3LjQ2OTA4QzEuODg2MzQgNy4xNzc4MSAxLjM5Mzk1IDYuNzQ3ODMgMC45Nzc4NDYgNi4xNzkxNkMwLjU3NTYxMiA1LjYxMDQ4IDAuMzc0NDk0IDQuODYxNDkgMC4zNzQ0OTQgMy45MzIxOUMwLjM3NDQ5NCAzLjE4MzIgMC41NzU2MTIgMi41MTA1IDAuOTc3ODQ2IDEuOTE0MDhDMS4zOTM5NSAxLjMxNzY2IDEuOTYyNjMgMC44NTMwMTQgMi42ODM4OCAwLjUyMDEzMUMzLjQxODk5IDAuMTczMzc3IDQuMjQ0MjcgMCA1LjE1OTcgMEM2LjAxOTY1IDAgNi44MDMzMSAwLjE4MDMxMiA3LjUxMDY5IDAuNTQwOTM1QzguMjMxOTQgMC44ODc2OSA4LjgwNzU1IDEuMzg3MDIgOS4yMzc1MyAyLjAzODkxQzkuNjgxMzcgMi42NzY5NCA5LjkxMDIzIDMuNDE4OTkgOS45MjQxIDQuMjY1MDdINy42MTQ3MkM3LjU4Njk4IDMuNjI3MDUgNy4zNDQyNSAzLjEwNjkyIDYuODg2NTMgMi43MDQ2OEM2LjQ0MjY5IDIuMjg4NTggNS44NDYyNyAyLjA4MDUyIDUuMDk3MjggMi4wODA1MkM0LjQwMzc4IDIuMDgwNTIgMy44MzUxIDIuMjQ2OTcgMy4zOTEyNSAyLjU3OTg1QzIuOTQ3NDEgMi45MTI3MyAyLjcyNTQ5IDMuMzc3MzggMi43MjU0OSAzLjk3MzhDMi43MjU0OSA0LjQzMTUyIDIuODU3MjUgNC44MTI5NSAzLjEyMDc5IDUuMTE4MDlDMy4zODQzMiA1LjQyMzIzIDMuNzE3MiA1LjY2NTk2IDQuMTE5NDQgNS44NDYyN0M0LjUzNTU0IDYuMDI2NTggNS4wOTAzNSA2LjIyNzcgNS43ODM4NiA2LjQ0OTYyQzYuNzI3MDMgNi43Njg2NCA3LjQ4Mjk1IDcuMDczNzggOC4wNTE2MyA3LjM2NTA1QzguNjM0MTggNy42NTYzMyA5LjEzMzUgOC4wOTMyNCA5LjU0OTYxIDguNjc1NzlDOS45NjU3MSA5LjI1ODMzIDEwLjE3MzggMTAuMDIxMiAxMC4xNzM4IDEwLjk2NDRDMTAuMTczOCAxMS43MjcyIDkuOTY1NzEgMTIuNDIwNyA5LjU0OTYxIDEzLjA0NDlDOS4xMzM1IDEzLjY1NTIgOC41NTA5NSAxNC4xNDA2IDcuODAxOTcgMTQuNTAxM0M3LjA1Mjk4IDE0Ljg0OCA2LjE5MzAzIDE1LjAyMTQgNS4yMjIxMiAxNS4wMjE0WiIgZmlsbD0iYmxhY2siLz4KPHBhdGggZD0iTTE1LjM3NzIgMTQuNzkyNUgxMy4wODg2VjAuMjI4ODU3SDE1LjM3NzJWMTQuNzkyNVoiIGZpbGw9ImJsYWNrIi8+CjxwYXRoIGQ9Ik0xOS4yMjIxIDE0Ljc5MjVWMC4yMjg4NTdIMjMuNTA4QzI1LjE0NDYgMC4yMjg4NTcgMjYuNTY2MyAwLjUzNDAwMSAyNy43NzMgMS4xNDQyOUMyOC45OTM2IDEuNzQwNyAyOS45Mjk5IDIuNTkzNzIgMzAuNTgxOCAzLjcwMzMzQzMxLjI0NzUgNC43OTkwOCAzMS41ODA0IDYuMDY4MiAzMS41ODA0IDcuNTEwNjlDMzEuNTgwNCA4Ljk1MzE5IDMxLjI0NzUgMTAuMjI5MiAzMC41ODE4IDExLjMzODlDMjkuOTI5OSAxMi40MzQ2IDI4Ljk5MzYgMTMuMjg3NiAyNy43NzMgMTMuODk3OUMyNi41NjYzIDE0LjQ5NDMgMjUuMTQ0NiAxNC43OTI1IDIzLjUwOCAxNC43OTI1SDE5LjIyMjFaTTIzLjUwOCAxMi42NDk2QzI0LjY4NjkgMTIuNjQ5NiAyNS43MDY0IDEyLjQ0MTUgMjYuNTY2MyAxMi4wMjU0QzI3LjQyNjMgMTEuNTk1NSAyOC4wODUxIDEwLjk5MjEgMjguNTQyOCAxMC4yMTU0QzI5LjAwMDYgOS40Mzg2NCAyOS4yMjk0IDguNTM3MDggMjkuMjI5NCA3LjUxMDY5QzI5LjIyOTQgNi40ODQzIDI5LjAwMDYgNS41ODI3NCAyOC41NDI4IDQuODA2MDFDMjguMDg1MSA0LjAyOTI4IDI3LjQyNjMgMy40MjU5MyAyNi41NjYzIDIuOTk1OTVDMjUuNzA2NCAyLjU2NTk4IDI0LjY4NjkgMi4zNTA5OSAyMy41MDggMi4zNTA5OUgyMS41MTA3VjEyLjY0OTZIMjMuNTA4WiIgZmlsbD0iYmxhY2siLz4KPHBhdGggZD0iTTM2Ljc4OTUgOC4zNDI5VjEyLjY0OTZINDIuOTQ3OVYxNC43OTI1SDM0LjUwMDlWMC4yMjg4NTdINDIuNzM5OFYyLjM1MDk5SDM2Ljc4OTVWNi4xOTk5Nkg0Mi41MzE4VjguMzQyOUgzNi43ODk1WiIgZmlsbD0iYmxhY2siLz4KPHBhdGggZD0iTTU4LjkxOTMgMTAuNzc3MUw2Mi4yMDY1IDAuMjI4ODU3SDY0LjYxOTlMNTkuNzkzMSAxNC43OTI1SDU4LjA2NjNMNTQuNjEyNiA0LjE2MTA1TDUxLjE1ODkgMTQuNzkyNUg0OS40NTI5TDQ0LjYyNjEgMC4yMjg4NTdINDcuMDgxMUw1MC4zNDc1IDEwLjcxNDdMNTMuNzgwNCAwLjIyODg1N0g1NS40NjU2TDU4LjkxOTMgMTAuNzc3MVoiIGZpbGw9ImJsYWNrIi8+CjxwYXRoIGQ9Ik03Ny4zNzA1IDE0Ljc5MjVINzQuOTE1NEw3My41ODM5IDExLjI5NzJINjcuNDQ2NEw2Ni4xMTQ4IDE0Ljc5MjVINjMuNzAxNEw2OS41MDYxIDAuMjI4ODU3SDcxLjU2NThMNzcuMzcwNSAxNC43OTI1Wk03Mi44MTQxIDkuMTU0MzFMNzAuNTI1NSAzLjE4MzJMNjguMjM3IDkuMTU0MzFINzIuODE0MVoiIGZpbGw9ImJsYWNrIi8+CjxwYXRoIGQ9Ik04Ny4zODg3IDE0Ljc5MjVINzkuNTQ1MVYwLjIyODg1N0g4MS44MzM3VjEyLjY0OTZIODcuMzg4N1YxNC43OTI1WiIgZmlsbD0iYmxhY2siLz4KPHBhdGggZD0iTTk0LjQ4NDcgNy4yNjEwM0wxMDEuMDM4IDE0Ljc5MjVIOTguMTA0OEw5Mi4xNzUzIDcuOTA1OTlWMTQuNzkyNUg4OS44ODY4VjAuMjI4ODU3SDkyLjE3NTNWNi44MjQxMkw5Ny44MTM2IDAuMjI4ODU3SDEwMC41Nkw5NC40ODQ3IDcuMjYxMDNaIiBmaWxsPSJibGFjayIvPgo8L2c+Cjwvc3ZnPgo=" alt="SIDEWALK"></span></button>
-      <button id="record" aria-label="Play jazz" aria-pressed="false" aria-controls="jazz">
-        <img loading="lazy" alt="" src="m/9ea6e7c26aa34383083f.webp">
-      </button>
-    </header>
-    <div class="scroll" id="feed">
-      <section id="walk" hidden aria-label="A Walk with Yigenanaya"></section>
-      <section id="spotlight" hidden aria-label="Featured designers"></section>
-      <div id="looks"></div><div id="more"></div>
-    </div>
-  </section>
-  <section class="page" id="discover" aria-label="Discover" hidden>
-    <header class="search">
-      <form id="searchform"><input type="search" placeholder="y2k skirt" autocomplete="off" aria-label="Search products"><button aria-label="Search"><img src="m/714c8b2be5dee459e06a.svg" alt=""></button></form>
-    </header>
-    <button id="shop-mode" aria-expanded="false" aria-controls="mode-menu">Shop by Designer</button>
-    <div id="mode-menu" hidden></div>
-    <div id="browse" class="scroll"></div>
-  </section>
-  <section class="page scroll secondary" id="bag" aria-label="Shopping cart" hidden></section>
-  <section class="page scroll secondary" id="me" aria-label="Me" hidden></section>
-  <nav aria-label="Main navigation" hidden>
-    <button type="button" data-tab="0" aria-label="Home" title="Double tap to switch between featured designers, single column and A Walk with Yigenanaya"><span>Home</span></button>
-    <button type="button" data-tab="1"><span>Search</span></button>
-    <button type="button" data-tab="2"><span>Bag</span><b hidden></b></button>
-    <button type="button" data-tab="3"><span>Me</span></button>
-  </nav>
-  <output class="tap-report" aria-hidden="true"></output>
-  <div id="pages"></div>
-  <div id="overlay" hidden></div>
-  <div id="toast" role="status"></div>
+<main>
+<h1><span>SIDEWALK<sup>V2</sup></span></h1>
+<p>Private preview</p>
+<form id="gate" novalidate>
+<label for="access">访问密码</label>
+<div class="field"><input type="password" id="access" placeholder="请输入密码" autocomplete="off" autocapitalize="none" spellcheck="false" required aria-describedby="message">
+<button id="eye" type="button" aria-label="显示密码" aria-pressed="false"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/><line x1="3" y1="3" x2="21" y2="21"/></svg></button></div>
+<button id="enter" type="submit">进入演示</button>
+<div id="loading" hidden>
+<div><span role="status" id="phase"></span><span id="transfer"></span><span id="amount"></span></div>
+<progress id="meter" aria-labelledby="phase" aria-describedby="transfer"></progress>
+</div>
+<output id="message" role="status" aria-live="polite"></output>
+</form>
 </main>
-<script>(()=>{function u(d){const l=document.getElementById("phone"),e=document.getElementById("launch-sidewalk"),s=document.getElementById("launcher"),o=e.querySelector("span"),i=()=>l.style.setProperty("--fit",Math.min(1,(innerHeight-52)/852,(innerWidth-48)/393));i(),addEventListener("resize",i);let c=!1,n=!1;function a(){c=!0,n&&r(),s.classList.add("opening"),e.setAttribute("aria-busy","true")}function r(){n=!1,o.textContent="Sidewalk";const t=document.createElement("script");t.src=d,t.fetchPriority="high",t.onload=()=>{removeEventListener("resize",i),e.removeEventListener("click",a),e.removeAttribute("aria-busy"),c&&e.click()},t.onerror=()=>{n=!0,s.classList.remove("opening"),e.removeAttribute("aria-busy"),o.textContent="Tap to retry",t.remove()},document.head.append(t)}e.addEventListener("click",a),addEventListener("online",()=>{n&&r()}),r()}u("m/39237b9d38f2e0b8c955.js");})();
-</script></body></html>
+<script>
+(()=>{
+'use strict';
+const meta={"rounds":1000000,"salt":"dHqndGDhacmVlSINz/rUL6p7J5uSyhyL","wrapIV":"MzIh6GeBERwWer6b","wrapped":"CYl3VVG9yMrn/pbr3PMVgMfUsWRSAaixgQ8rPlaFwCy48opXBHgQfPthZ/LnzEk7","iv":"tNVZVJ4JH70S5Msf","bundle":"011f1f518fbf9d59b45d46c0c207.bin","size":3647567};
+const byId=id=>document.getElementById(id);
+const input=byId('access'),eye=byId('eye'),enter=byId('enter'),message=byId('message');
+const loading=byId('loading'),phase=byId('phase'),transfer=byId('transfer'),amount=byId('amount'),meter=byId('meter');
+function showPhase(text,keepProgress=false){
+ phase.textContent=text;
+ if(!keepProgress){
+  transfer.textContent=amount.textContent='';
+  meter.removeAttribute('value');
+ }
+ loading.hidden=false;
+}
+const mb=n=>(n/1e6).toFixed(1)+' MB';
+function report(received,total){
+ transfer.textContent=total>0?mb(received)+' / '+mb(total):mb(received);
+ if(total>0){
+  meter.max=total;
+  meter.value=received;
+  amount.textContent=Math.floor(100*received/total)+'%';
+ }
+}
+const bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const unlock=(iv,key,data)=>crypto.subtle.decrypt({name:'AES-GCM',iv:bytes(iv)},key,data);
+eye.onclick=()=>{
+ const show=input.type==='password';
+ input.type=show?'text':'password';
+ eye.setAttribute('aria-pressed',String(show));
+ eye.setAttribute('aria-label',show?'隐藏密码':'显示密码');
+ input.focus();
+};
+input.oninput=()=>{message.textContent='';input.removeAttribute('aria-invalid')};
+byId('gate').onsubmit=async event=>{
+ event.preventDefault();
+ if(enter.disabled)return;
+ if(!input.value){message.textContent='请输入访问密码';input.focus();return}
+ if(!window.crypto?.subtle||!window.DecompressionStream){message.textContent='请使用新版 Safari 或 Chrome 打开';return}
+ enter.disabled=input.disabled=eye.disabled=true;
+ enter.textContent='正在打开…';message.textContent='';showPhase('正在验证密码');
+ let stage='key';
+ try{
+  const material=await crypto.subtle.importKey('raw',new TextEncoder().encode(input.value),'PBKDF2',false,['deriveKey']);
+  const wrap=await crypto.subtle.deriveKey({name:'PBKDF2',salt:bytes(meta.salt),iterations:meta.rounds,hash:'SHA-256'},material,{name:'AES-GCM',length:256},false,['decrypt']);
+  const raw=await unlock(meta.wrapIV,wrap,bytes(meta.wrapped));
+  stage='load';input.value='';showPhase('正在检查本地缓存');
+  const key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
+  new Uint8Array(raw).fill(0);
+  const content=await openPreview(key);
+  showPhase('正在准备页面',true);
+  const stream=new Blob([content]).stream().pipeThrough(new DecompressionStream('gzip'));
+  const html=await new Response(stream).text();
+  await mountPreview(JSON.parse(html),key);
+ }catch(error){
+  loading.hidden=true;
+  input.disabled=enter.disabled=eye.disabled=false;
+  enter.textContent='进入演示';
+  if(stage==='key'){message.textContent='密码不正确，请重试';input.setAttribute('aria-invalid','true');input.select()}
+  else message.textContent='加载失败，请检查网络后重试';
+  input.focus();
+ }
+};
+// Only keep the authenticated ciphertext. The password and key never go to storage.
+let reloadBundle=false;
+// Mounted only after the browser authenticates and decrypts the entry.
+async function mountPreview(model,key){
+ const wait=t=>new Promise(r=>setTimeout(r,t));
+ async function get(url,size,priority){
+  for(let attempt=0;attempt<3;attempt++){
+   const ctrl=new AbortController();let timer;const alive=()=>{clearTimeout(timer);timer=setTimeout(()=>ctrl.abort(),75000)};
+   try{
+    alive();
+    const res=await fetch(url,{priority,signal:ctrl.signal,credentials:'omit',referrerPolicy:'no-referrer',cache:attempt?'reload':'force-cache'});
+    if(!res.ok)throw Error('Network');
+    const bytes=new Uint8Array(size);
+    if(res.body){const reader=res.body.getReader();let pos=0;for(;;){
+     const {value,done}=await reader.read();if(done)break;alive();bytes.set(value,pos);pos+=value.length;
+    }if(pos!==size)throw Error('Transfer');}
+    else bytes.set(new Uint8Array(await res.arrayBuffer()));
+    return await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.subarray(0,12)},key,bytes.subarray(12));
+   }catch(e){if(e.name==='OperationError'||attempt===2)throw e;await wait(380*(attempt+1))}
+   finally{clearTimeout(timer)}
+  }
+ }
+  const urls=new Map(),pending=new Map(),failed=new Set(),mapped=new WeakMap();
+  function save(f,bytes,type){const url=URL.createObjectURL(new Blob([bytes],{type}));urls.set(f,url);return url}
+  for(const [name,[type,s]] of Object.entries(model.inline))save(name,Uint8Array.from(atob(s),c=>c.charCodeAt(0)),type);
+  // A fast tab change can leave many off-screen images in the browser queue.
+  // Start the timeout only when a transfer gets a slot. Recheck visibility then.
+  const queue=[];
+  let active=0;
+  function priority(el){
+   if(!el.isConnected)return -1;
+   if(el.tagName!=='IMG')return el.tagName==='AUDIO'?0:2;
+   if(el.closest('[hidden],[inert]'))return 0;
+   const r=el.getBoundingClientRect();
+   if(!r.width||!r.height||r.right<=0||r.left>=innerWidth||r.bottom<=0||r.top>=innerHeight)return 1;
+   return r.width>=120?4:3;
+  }
+  function pump(){
+   while(active<4&&queue.length){
+    let best=-2,index=0;
+    for(let i=0;i<queue.length;i++){
+     const rank=Math.max(...queue[i].targets.map(priority));
+     if(rank>best){best=rank;index=i}
+    }
+    const [job]=queue.splice(index,1);
+    const {name,resolve,reject}=job;
+    if(best<0){pending.delete(name);resolve(null);continue}
+    const [type,url,len]=model.manifest[name];
+    active++;
+    get(url,len,best>=3?'high':'low').then(raw=>save(name,raw,type)).then(resolve,reject).finally(()=>{
+     active--;pending.delete(name);pump();
+    });
+   }
+  }
+  function file(name,el){
+   if(!pending.has(name)){
+    const job={name,targets:[]};
+    job.promise=new Promise((resolve,reject)=>Object.assign(job,{resolve,reject}));
+    pending.set(name,job);queue.push(job);
+    queueMicrotask(pump);
+   }
+   const job=pending.get(name);
+   job.targets.push(el);
+   return job.promise;
+  }
+  const attrs=['data-sw-src','data-sw-srcset','data-sw-poster'],selector=attrs.map(a=>'['+a+']').join(',');
+  const observer=new IntersectionObserver(records=>{for(const r of records)if(r.isIntersecting){observer.unobserve(r.target);bind(r.target,true)}},{rootMargin:'240px 120px'});
+  const retry=document.createElement('button');
+  retry.textContent='Some media could not load. Tap to retry';
+  retry.style.cssText='position:fixed;z-index:1000000;bottom:calc(26px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:max-content;max-width:90vw;border:0;border-radius:22px;padding:12px 18px;background:#242423;color:white;font:14px system-ui;cursor:pointer';
+  function resume(){retry.remove();for(const el of [...failed]){failed.delete(el);mapped.delete(el);if(el.isConnected)bind(el,true)}}
+  retry.onclick=resume;addEventListener('online',resume);
+  function bind(el,visible=false){
+   const record=mapped.get(el)||{};mapped.set(el,record);
+   for(const a of attrs){
+    const v=el.getAttribute(a);if(!v||record[a]===v)continue;
+    const prop=a.slice(8),name=v.replace(/^assets\//,'');
+    const small=name.replace(/\.jpg$/,'-sm.jpg');
+    // Assign a matching image immediately, even when the same DOM element
+    // has just switched product, colour or gallery frame.
+    const preview=urls.get(name)||urls.get(small)||urls.get('preview:'+name.replace(/-sm\.jpg$/,'.jpg'));
+    if(preview&&el.getAttribute(prop)!==preview)el.setAttribute(prop,preview);
+    if(!visible&&!urls.has(name)&&el.tagName==='IMG'){
+      observer.observe(el);continue;
+    }
+    record[a]=v;
+    function apply(url){
+     if(!url||el.getAttribute(a)!==v)return;
+     el.setAttribute(prop,url);
+     if(el.tagName==='SOURCE'&&el.parentElement?.tagName==='VIDEO'){
+      const movie=el.parentElement;movie.load();
+      if(movie.muted&&movie.isConnected&&movie.getBoundingClientRect().bottom>0&&movie.getBoundingClientRect().top<innerHeight)movie.play().catch(()=>{});
+     }
+    }
+    if(urls.has(name)){
+     if(el.tagName!=='IMG')apply(urls.get(name));
+     continue;
+    }
+    if(!model.manifest[name]){if(/^(blob:|data:)/.test(v))apply(v);continue}
+    file(name,el).then(apply).catch(()=>{
+     if(!el.isConnected||el.getAttribute(a)!==v)return;
+     failed.add(el);
+     // The local rendition remains usable even if the network goes down.
+     if(!preview)document.body.append(retry);
+    });
+   }
+  }
+  function scan(node){if(node.nodeType!==1)return;if(node.matches(selector))bind(node);node.querySelectorAll(selector).forEach(el=>bind(el))}
+  new MutationObserver(changes=>{for(const rec of changes){
+    if(rec.type==='attributes')bind(rec.target,true);else rec.addedNodes.forEach(scan)
+  }}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:attrs});
+  const style=document.createElement('style');
+  style.textContent=model.css.replace(/url\(assets\/([\w.-]+)\)/g,(_,n)=>'url('+urls.get(n)+')');
+  document.documentElement.lang='en';
+  document.title=model.title;
+  document.head.querySelector('style').replaceWith(style);
+  document.body.replaceChildren();
+  document.body.insertAdjacentHTML('afterbegin',model.body);
+  const program=document.createElement('script');program.textContent=model.js;document.body.append(program);program.remove();
+  scan(document.body);
+}
+
+async function openPreview(key){
+ let cache,cached;
+ try{
+  cache=await caches.open('sidewalk-looks-cipher-v1');
+  cached=await cache.match(meta.bundle);
+ }catch{} // Private browsing and storage restrictions must not block the preview.
+ if(cached){
+  showPhase('正在打开已缓存的演示');
+  try{return await unlock(meta.iv,key,await cached.arrayBuffer())}
+  catch{reloadBundle=true;await cache.delete(meta.bundle).catch(()=>{})}
+ }
+ const data=await loadBundle();
+ showPhase('正在解密演示',true);
+ let content;
+ try{content=await unlock(meta.iv,key,data)}
+ catch(error){reloadBundle=true;throw error}
+ if(cache)remember(cache,data).catch(()=>{});
+ return content;
+}
+async function remember(cache,data){
+ const url=new URL(meta.bundle,location.href).href;
+ const entries=await cache.keys();
+ await cache.put(url,new Response(data,{headers:{'Content-Type':'application/octet-stream'}}));
+ await Promise.all(entries.filter(entry=>entry.url!==url).map(entry=>cache.delete(entry)));
+}
+async function loadBundle(){
+ showPhase('正在连接…');
+ // The URL includes the ciphertext digest. A new edition always gets a new URL.
+ const response=await fetch(meta.bundle,{cache:reloadBundle?'reload':'force-cache',credentials:'omit',referrerPolicy:'no-referrer'});
+ if(!response.ok)throw new Error('Unavailable');
+ showPhase('正在下载演示');
+ const total=meta.size||(!response.headers.get('content-encoding')&&Number(response.headers.get('content-length')))||0;
+ report(0,total);
+ if(!response.body?.getReader){
+  const data=await response.arrayBuffer();
+  report(data.byteLength,data.byteLength);
+  return data;
+ }
+ const reader=response.body.getReader();
+ const buffer=total?new Uint8Array(total):null,parts=[];
+ let received=0,lastPaint=0;
+ for(;;){
+  const {done,value}=await reader.read();
+  if(done)break;
+  if(buffer)buffer.set(value,received);
+  else parts.push(value);
+  received+=value.byteLength;
+  if(performance.now()-lastPaint>=75){
+   report(received,total);
+   lastPaint=performance.now();
+  }
+ }
+ if(total&&received!==total)throw new Error('Incomplete download');
+ report(received,total||received);
+ return buffer?buffer.buffer:new Blob(parts).arrayBuffer();
+}
+})();
+</script>
+</body>
+</html>
