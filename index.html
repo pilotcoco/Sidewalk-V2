@@ -60,9 +60,10 @@ progress:indeterminate::-webkit-progress-bar{background:transparent}
 </form>
 </main>
 <script>
+
 (()=>{
 'use strict';
-const meta={"rounds":1000000,"salt":"dHqndGDhacmVlSINz/rUL6p7J5uSyhyL","wrapIV":"MzIh6GeBERwWer6b","wrapped":"CYl3VVG9yMrn/pbr3PMVgMfUsWRSAaixgQ8rPlaFwCy48opXBHgQfPthZ/LnzEk7","iv":"tNVZVJ4JH70S5Msf","bundle":"011f1f518fbf9d59b45d46c0c207.bin","size":3647567};
+const meta={"rounds":1000000,"salt":"dHqndGDhacmVlSINz/rUL6p7J5uSyhyL","wrapIV":"MzIh6GeBERwWer6b","wrapped":"CYl3VVG9yMrn/pbr3PMVgMfUsWRSAaixgQ8rPlaFwCy48opXBHgQfPthZ/LnzEk7","iv":"+RCbsNyhSoghwfUq","bundle":"328fd47bc1fa461fc1bac4c9f98b.bin","size":345978};
 const byId=id=>document.getElementById(id);
 const input=byId('access'),eye=byId('eye'),enter=byId('enter'),message=byId('message');
 const loading=byId('loading'),phase=byId('phase'),transfer=byId('transfer'),amount=byId('amount'),meter=byId('meter');
@@ -74,7 +75,7 @@ function showPhase(text,keepProgress=false){
  }
  loading.hidden=false;
 }
-const mb=n=>(n/1e6).toFixed(1)+' MB';
+const mb=n=>Math.ceil(n/1024)+' KB';
 function report(received,total){
  transfer.textContent=total>0?mb(received)+' / '+mb(total):mb(received);
  if(total>0){
@@ -122,12 +123,123 @@ byId('gate').onsubmit=async event=>{
   input.focus();
  }
 };
-// Only keep the authenticated ciphertext. The password and key never go to storage.
-let reloadBundle=false;
+
+// Each filename is a digest of ciphertext. Only fetch public ciphertext from
+// the two endpoints of this repository. Authentication and decryption stay local.
+async function fetchCipher(name, size, priority='auto', progress=()=>{}, reload=false) {
+  if (!/^[0-9a-f]{28}\.bin$/.test(name) || !Number.isSafeInteger(size) || size<16) throw Error('Invalid asset');
+  const raw = 'https://raw.githubusercontent.com/pilotcoco/Sidewalk-V2/main/'+name;
+  const targets = [raw, new URL(name, location.href).href];
+  const controllers = targets.map(()=>new AbortController());
+  let best=0, delayed, startBackup;
+  async function read(url,controller) {
+    let idle;
+    function reset(){ clearTimeout(idle); idle=setTimeout(()=>controller.abort(),14000); }
+    const cutoff=setTimeout(()=>controller.abort(),60000);
+    try {
+      reset();
+      const response=await fetch(url,{credentials:'omit',referrerPolicy:'no-referrer',signal:controller.signal,
+        priority,cache:reload?'reload':'force-cache'});
+      if(!response.ok)throw Error('Unavailable');
+      const data=new Uint8Array(size);
+      let n=0;
+      if(response.body?.getReader){
+        const reader=response.body.getReader();
+        for(;;){
+          const {value,done}=await reader.read();
+          if(done)break;
+          reset();
+          data.set(value,n); n+=value.length;
+          if(n>best){best=n;progress(n)}
+        }
+      } else {
+        const bytes=await response.arrayBuffer(); n=bytes.byteLength;data.set(new Uint8Array(bytes));
+      }
+      if(n!==size)throw Error('Interrupted');
+      const hash=new Uint8Array(await crypto.subtle.digest('SHA-256',data));
+      const prefix=Array.from(hash.subarray(0,14),v=>v.toString(16).padStart(2,'0')).join('');
+      if(name!==prefix+'.bin')throw Error('Unexpected file');
+      return data;
+    } finally { clearTimeout(idle); clearTimeout(cutoff); }
+  }
+  // A slow TCP/TLS connection must not hold up the other route. Stop the
+  // losing transfer as soon as the first complete, matching copy arrives.
+  const backup=new Promise((resolve,reject)=>{
+    startBackup=()=>{
+      if(delayed===null)return;
+      clearTimeout(delayed);delayed=null;
+      if(!controllers[1].signal.aborted)resolve(read(targets[1],controllers[1]));
+    };
+    delayed=setTimeout(startBackup,priority==='high'?1700:2800);
+    controllers[1].signal.addEventListener('abort',()=>reject(Error('Cancelled')),{once:true});
+  });
+  const primary=read(targets[0],controllers[0]).catch(e=>{
+    if(delayed!==null){clearTimeout(delayed);startBackup()}
+    throw e;
+  });
+  try {return await Promise.any([primary,backup]);}
+  finally {clearTimeout(delayed);delayed=null;controllers.forEach(c=>c.abort());}
+}
+
+let submitted=false,received=0;
+const entryCache='sidewalk-looks-cipher-v1';
+const displayProgress=n=>{
+  received=n;
+  if(submitted){
+    showPhase(n?'正在加载预览':'正在连接…',true);
+    report(n,meta.size);
+  }
+};
+async function prepare(reload=false) {
+  // Strictly bound cache lookup time in private tabs and embedded browsers.
+  if(!reload && window.isSecureContext && 'caches' in window){
+    try {
+      const found=await Promise.race([
+        caches.open(entryCache).then(c=>c.match(meta.bundle)).then(r=>r?.arrayBuffer()),
+        new Promise(resolve=>setTimeout(resolve,250))
+      ]);
+      if(found?.byteLength===meta.size)return found;
+    } catch {}
+  }
+  return fetchCipher(meta.bundle,meta.size,'high',displayProgress,reload);
+}
+let warm=window.crypto?.subtle ? prepare().catch(()=>null) : null;
+async function openPreview(key){
+  submitted=true;
+  displayProgress(received);
+  const pending=warm;
+  warm=null;
+  try{
+    for(let attempt=0;attempt<2;attempt++){
+      try{
+        if(attempt)showPhase('网络不稳定，正在重试…');
+        const data=(!attempt && await pending)||await prepare(true);
+        showPhase('正在解密预览',true);
+        const content=await unlock(meta.iv,key,data);
+        if('caches' in window)caches.open(entryCache).then(cache=>remember(cache,data)).catch(()=>{});
+        return content;
+      } catch(err) {
+        if(attempt)throw err;
+        received=0;
+      }
+    }
+  } finally {submitted=false}
+}
+async function remember(cache,data) {
+  const url=new URL(meta.bundle,location.href).href;
+  const old=await cache.keys();
+  await cache.put(url,new Response(data,{headers:{'Content-Type':'application/octet-stream'}}));
+  for(const item of old)if(item.url!==url)await cache.delete(item);
+}
+
 // Mounted only after the browser authenticates and decrypts the entry.
 async function mountPreview(model,key){
  const wait=t=>new Promise(r=>setTimeout(r,t));
  async function get(url,size,priority){
+  if(typeof fetchCipher==='function'){
+   const data=await fetchCipher(url,size,priority);
+   return crypto.subtle.decrypt({name:'AES-GCM',iv:data.subarray(0,12)},key,data.subarray(12));
+  }
   for(let attempt=0;attempt<3;attempt++){
    const ctrl=new AbortController();let timer;const alive=()=>{clearTimeout(timer);timer=setTimeout(()=>ctrl.abort(),75000)};
    try{
@@ -146,7 +258,10 @@ async function mountPreview(model,key){
  }
   const urls=new Map(),pending=new Map(),failed=new Set(),mapped=new WeakMap();
   function save(f,bytes,type){const url=URL.createObjectURL(new Blob([bytes],{type}));urls.set(f,url);return url}
-  for(const [name,[type,s]] of Object.entries(model.inline))save(name,Uint8Array.from(atob(s),c=>c.charCodeAt(0)),type);
+  function install(items){
+   for(const [name,[type,s]] of Object.entries(items))save(name,Uint8Array.from(atob(s),c=>c.charCodeAt(0)),type);
+  }
+  install(model.inline);
   // A fast tab change can leave many off-screen images in the browser queue.
   // Start the timeout only when a transfer gets a slot. Recheck visibility then.
   const queue=[];
@@ -187,24 +302,33 @@ async function mountPreview(model,key){
    job.targets.push(el);
    return job.promise;
   }
+  // The interview audio is not used on the launch screen or the default feed.
+  const delayedAudio=new Set();
   const attrs=['data-sw-src','data-sw-srcset','data-sw-poster'],selector=attrs.map(a=>'['+a+']').join(',');
-  const observer=new IntersectionObserver(records=>{for(const r of records)if(r.isIntersecting){observer.unobserve(r.target);bind(r.target,true)}},{rootMargin:'240px 120px'});
+  const observer=new IntersectionObserver(records=>{for(const r of records)if(r.isIntersecting){observer.unobserve(r.target);bind(r.target,true)}},{rootMargin:'320px 120px',scrollMargin:'280px 0px'});
   const retry=document.createElement('button');
   retry.textContent='Some media could not load. Tap to retry';
   retry.style.cssText='position:fixed;z-index:1000000;bottom:calc(26px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:max-content;max-width:90vw;border:0;border-radius:22px;padding:12px 18px;background:#242423;color:white;font:14px system-ui;cursor:pointer';
   function resume(){retry.remove();for(const el of [...failed]){failed.delete(el);mapped.delete(el);if(el.isConnected)bind(el,true)}}
   retry.onclick=resume;addEventListener('online',resume);
   function bind(el,visible=false){
+   const launcher=document.getElementById('launch-sidewalk');
+   if(!visible&&el.tagName==='AUDIO'&&launcher){
+    delayedAudio.add(el);
+    return;
+   }
    const record=mapped.get(el)||{};mapped.set(el,record);
    for(const a of attrs){
     const v=el.getAttribute(a);if(!v||record[a]===v)continue;
-    const prop=a.slice(8),name=v.replace(/^assets\//,'');
+    const prop=a.slice(8);
+    let name=v.replace(/^assets\//,'');
     const small=name.replace(/\.jpg$/,'-sm.jpg');
+    if(el.matches('#home[data-header="designers"] #looks img.photo')&&(urls.has(small)||model.manifest[small]))name=small;
     // Assign a matching image immediately, even when the same DOM element
     // has just switched product, colour or gallery frame.
     const preview=urls.get(name)||urls.get(small)||urls.get('preview:'+name.replace(/-sm\.jpg$/,'.jpg'));
     if(preview&&el.getAttribute(prop)!==preview)el.setAttribute(prop,preview);
-    if(!visible&&!urls.has(name)&&el.tagName==='IMG'){
+    if(!visible&&!urls.has(name)&&el.tagName==='IMG'&&!el.closest('.feature-frames,.note-frame,.knit-slide')){
       observer.observe(el);continue;
     }
     record[a]=v;
@@ -234,7 +358,14 @@ async function mountPreview(model,key){
     if(rec.type==='attributes')bind(rec.target,true);else rec.addedNodes.forEach(scan)
   }}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:attrs});
   const style=document.createElement('style');
-  style.textContent=model.css.replace(/url\(assets\/([\w.-]+)\)/g,(_,n)=>'url('+urls.get(n)+')');
+  function applyStyle(){
+   // Add secondary fonts once their independent encrypted file is available.
+   style.textContent=model.css.replace(/@font-face\s*\{[^}]+\}/g,rule=>{
+    const file=rule.match(/url\(assets\/([\w.-]+)\)/)?.[1];
+    return file&&!urls.has(file)?'':rule;
+   }).replace(/url\(assets\/([\w.-]+)\)/g,(_,n)=>'url('+urls.get(n)+')');
+  }
+  applyStyle();
   document.documentElement.lang='en';
   document.title=model.title;
   document.head.querySelector('style').replaceWith(style);
@@ -242,65 +373,21 @@ async function mountPreview(model,key){
   document.body.insertAdjacentHTML('afterbegin',model.body);
   const program=document.createElement('script');program.textContent=model.js;document.body.append(program);program.remove();
   scan(document.body);
+  document.getElementById('launch-sidewalk')?.addEventListener('click',()=>{
+   setTimeout(()=>{
+    delayedAudio.forEach(audio=>{if(audio.isConnected)bind(audio,true)});
+    delayedAudio.clear();
+   },2000);
+  },{once:true});
+  if(model.fontPack){
+   async function addFonts(){
+    const content=await get(...model.fontPack,'low');
+    const stream=new Blob([content]).stream().pipeThrough(new DecompressionStream('gzip'));
+    install(await new Response(stream).json());applyStyle();
+   }
+   addFonts().catch(()=>addEventListener('online',()=>addFonts().catch(()=>{}),{once:true}));
+  }
 }
 
-async function openPreview(key){
- let cache,cached;
- try{
-  cache=await caches.open('sidewalk-looks-cipher-v1');
-  cached=await cache.match(meta.bundle);
- }catch{} // Private browsing and storage restrictions must not block the preview.
- if(cached){
-  showPhase('正在打开已缓存的演示');
-  try{return await unlock(meta.iv,key,await cached.arrayBuffer())}
-  catch{reloadBundle=true;await cache.delete(meta.bundle).catch(()=>{})}
- }
- const data=await loadBundle();
- showPhase('正在解密演示',true);
- let content;
- try{content=await unlock(meta.iv,key,data)}
- catch(error){reloadBundle=true;throw error}
- if(cache)remember(cache,data).catch(()=>{});
- return content;
-}
-async function remember(cache,data){
- const url=new URL(meta.bundle,location.href).href;
- const entries=await cache.keys();
- await cache.put(url,new Response(data,{headers:{'Content-Type':'application/octet-stream'}}));
- await Promise.all(entries.filter(entry=>entry.url!==url).map(entry=>cache.delete(entry)));
-}
-async function loadBundle(){
- showPhase('正在连接…');
- // The URL includes the ciphertext digest. A new edition always gets a new URL.
- const response=await fetch(meta.bundle,{cache:reloadBundle?'reload':'force-cache',credentials:'omit',referrerPolicy:'no-referrer'});
- if(!response.ok)throw new Error('Unavailable');
- showPhase('正在下载演示');
- const total=meta.size||(!response.headers.get('content-encoding')&&Number(response.headers.get('content-length')))||0;
- report(0,total);
- if(!response.body?.getReader){
-  const data=await response.arrayBuffer();
-  report(data.byteLength,data.byteLength);
-  return data;
- }
- const reader=response.body.getReader();
- const buffer=total?new Uint8Array(total):null,parts=[];
- let received=0,lastPaint=0;
- for(;;){
-  const {done,value}=await reader.read();
-  if(done)break;
-  if(buffer)buffer.set(value,received);
-  else parts.push(value);
-  received+=value.byteLength;
-  if(performance.now()-lastPaint>=75){
-   report(received,total);
-   lastPaint=performance.now();
-  }
- }
- if(total&&received!==total)throw new Error('Incomplete download');
- report(received,total||received);
- return buffer?buffer.buffer:new Blob(parts).arrayBuffer();
-}
 })();
-</script>
-</body>
-</html>
+</script></body></html>
