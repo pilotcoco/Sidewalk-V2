@@ -2,7 +2,7 @@
 // password, unlocked application, or responses from other Pages projects.
 const scope = new URL(self.registration.scope);
 const prefix = 'sidewalk-v2-login-';
-const build = '5d8cf61231c86c3a4b76cce59658b2e89fc8620971c6e8b3c95496d0b30287af';
+const build = '54e41696860172c1ee6079903e021985712bb9e16aafb6f172f16474127c7624';
 const cacheName = prefix + build;
 function entry(href) {
   const url = new URL(href);
